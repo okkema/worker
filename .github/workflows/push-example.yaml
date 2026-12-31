@@ -20,9 +20,9 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
       - name: Install package dependencies
@@ -46,22 +46,13 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
       - name: Download artifacts
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v4
         with:
           name: dist
           path: example/dist
-      - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+      - name: Deploy Terraform
+        uses: okkema/actions/terraform@v3
         with:
-          cli_config_credentials_token: ${{ secrets.TF_API_TOKEN }}
-      - name: Terraform Init
-        working-directory: terraform
-        run: terraform init
-      - name: Terraform Validate
-        working-directory: terraform
-        run: terraform validate -no-color
-      - name: Terraform Apply
-        working-directory: terraform
-        run: terraform apply -auto-approve
+          terraform-token: ${{ secrets.TF_API_TOKEN }}
